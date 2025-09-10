@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+    .clock-container {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    #clock {
+      font-size: 50px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+    #date {
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* 📱 Responsive media queries */
+    @media screen and (max-width: 768px) {
+      .clock-container {
+        padding: 30px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      #clock {
+        font-size: 40px;
+      }
+      #date {
+        font-size: 18px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .clock-container {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      #clock {
+        font-size: 32px;
+      }
+      #date {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <h1>Digital Clock ⏰</h1>
+    <div id="clock">00:00:00</div>
+    <div id="date"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+
+      // Time
+      let hours = now.getHours().toString().padStart(2, '0');
+      let minutes = now.getMinutes().toString().padStart(2, '0');
+      let seconds = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+
+      // Date
+      let options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      let today = now.toLocaleDateString("en-US", options);
+      document.getElementById("date").textContent = today;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // Initial call
+  </script>
+</body>
+</html>
